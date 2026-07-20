@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0" />
+    <title>Dominic Ng | Executive & Finance Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ============================================
+           CSS VARIABLES — Black & White Modern
+           ============================================ */
+        :root {
+            --bg-color: #f7f7f7;
+            --text-color: #1a1a1a;
+            --card-bg: #ffffff;
+            --border-color: #e5e5e5;
+            --header-bg: #111111;
+            --header-text: #ffffff;
+            --accent: #222222;
+            --accent-light: #555555;
+            --stat-bg: #ffffff;
+            --timeline-line: #333333;
+            --timeline-dot: #333333;
+            --timeline-card: #ffffff;
+            --progress-bg: #e8e8e8;
+            --testimonial-bg: #f5f5f5;
+            --testimonial-text: #1a1a1a;
+            --shadow: rgba(0, 0, 0, 0.04);
+            --shadow-hover: rgba(0, 0, 0, 0.10);
+            --avatar-border: #333333;
+            --accent-gold: #c9a84c;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #e8e8e8;
+            --card-bg: #1e1e1e;
+            --border-color: #2a2a2a;
+            --header-bg: #0a0a0a;
+            --header-text: #ffffff;
+            --accent: #444444;
+            --accent-light: #888888;
+            --stat-bg: #1e1e1e;
+            --timeline-line: #555555;
+            --timeline-dot: #555555;
+            --timeline-card: #1e1e1e;
+            --progress-bg: #2a2a2a;
+            --testimonial-bg: #1e1e1e;
+            --testimonial-text: #e8e8e8;
+            --shadow: rgba(0, 0, 0, 0.25);
+            --shadow-hover: rgba(255, 255, 255, 0.04);
+            --avatar-border: #666666;
+            --accent-gold: #d4b85a;
+        }
+
+        /* ============================================
+           BASE
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+        header {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #fff;
+        }
+        .logo span {
+            font-weight: 300;
+            color: #aaa;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 16px;
+        }
+        nav a {
+            color: var(--header-text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+            padding: 6px 0;
+            letter-spacing: 0.2px;
+            opacity: 0.8;
+        }
+        nav a:hover {
+            opacity: 1;
+            color: #fff;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+            letter-spacing: 0.3px;
+            font-weight: 500;
+        }
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* ============================================
+           HERO
+           ============================================ */
+        .hero {
+            background: #111111;
+            color: white;
+            padding: 50px 0 60px;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+            transition: background 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.015);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        [data-theme="dark"] .hero {
+            background: #0a0a0a;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-pic {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--avatar-border);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 16px;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+            background-color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+        .profile-pic:hover {
+            transform: scale(1.04);
+        }
+
+        .target-job {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 4px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            min-height: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .graduation-year {
+            font-size: 0.95rem;
+            color: #aaa;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+            font-weight: 400;
+        }
+
+        .open-to-work-badge {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: #111;
+            padding: 4px 20px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-top: 6px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tagline {
+            font-size: 1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.85;
+            line-height: 1.7;
+            padding: 0 10px;
+            position: relative;
+            z-index: 1;
+            color: #ddd;
+        }
+        .hero-tagline strong {
+            color: #fff;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .linkedin-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background-color: #2a2a2a;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            min-height: 48px;
+            min-width: 48px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .linkedin-button:hover {
+            background-color: #444;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .hire-button {
+            background-color: #1a1a1a;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .hire-button:hover {
+            background-color: #333;
+        }
+
+        .cv-button {
+            background-color: var(--accent-gold);
+            color: #111;
+            border-color: var(--accent-gold);
+        }
+        .cv-button:hover {
+            background-color: #b8943a;
+            color: #111;
+            border-color: #b8943a;
+        }
+
+        /* ============================================
+           STATS
+           ============================================ */
+        .stats-section {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding: 28px 20px;
+            background-color: var(--stat-bg);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #777;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* ============================================
+           CAROUSEL
+           ============================================ */
+        .carousel-section {
+            background-color: var(--bg-color);
+            padding: 40px 0 50px;
+            transition: background-color 0.3s ease;
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            background-color: var(--card-bg);
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 12px var(--shadow);
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            padding: 40px 50px;
+            box-sizing: border-box;
+        }
+
+        .carousel-slide .quote-icon {
+            font-size: 2.2rem;
+            color: var(--accent-light);
+            margin-bottom: 12px;
+            opacity: 0.4;
+            line-height: 1;
+            font-family: Georgia, serif;
+        }
+
+        .carousel-slide blockquote {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--text-color);
+            font-style: italic;
+            margin-bottom: 18px;
+            transition: color 0.3s ease;
+        }
+
+        .carousel-slide .quote-author {
+            font-weight: 700;
+            color: var(--text-color);
+            font-style: normal;
+            transition: color 0.3s ease;
+        }
+
+        .carousel-slide .quote-role {
+            font-size: 0.8rem;
+            color: #888;
+            font-style: normal;
+            margin-top: 2px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 0 20px;
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--border-color);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .carousel-dot.active {
+            background-color: var(--accent);
+            transform: scale(1.25);
+        }
+        .carousel-dot:hover {
+            background-color: var(--accent-light);
+            transform: scale(1.1);
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+            color: var(--text-color);
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+        .carousel-btn:hover {
+            background-color: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            transform: translateY(-50%) scale(1.05);
+        }
+        .carousel-btn.prev {
+            left: 10px;
+        }
+        .carousel-btn.next {
+            right: 10px;
+        }
+
+        /* ============================================
+           COLLAPSIBLE SECTIONS
+           ============================================ */
+        .section-wrapper {
+            border-bottom: 1px solid var(--border-color);
+            transition: border-color 0.3s ease;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.2s ease;
+        }
+        .section-header:hover {
+            background-color: rgba(0, 0, 0, 0.015);
+        }
+        [data-theme="dark"] .section-header:hover {
+            background-color: rgba(255, 255, 255, 0.015);
+        }
+
+        .section-header .section-title {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-color);
+            transition: color 0.3s ease;
+            position: relative;
+            display: inline-block;
+            letter-spacing: -0.3px;
+        }
+        .section-header .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 32px;
+            height: 2.5px;
+            background-color: var(--accent);
+        }
+
+        .section-toggle-icon {
+            font-size: 1.5rem;
+            color: var(--accent-light);
+            transition: transform 0.3s ease, color 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 16px;
+            font-weight: 300;
+        }
+        .section-toggle-icon.collapsed {
+            transform: rotate(-90deg);
+        }
+
+        .section-content {
+            overflow: hidden;
+            max-height: 10000px;
+            transition: max-height 0.5s ease, padding 0.5s ease, opacity 0.4s ease;
+            opacity: 1;
+            padding-bottom: 20px;
+        }
+        .section-content.collapsed {
+            max-height: 0;
+            padding-bottom: 0;
+            opacity: 0;
+        }
+
+        /* ============================================
+           TIMELINE
+           ============================================ */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--timeline-line);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding: 10px 0;
+            position: relative;
+            width: 50%;
+        }
+        .timeline-item:nth-child(odd) {
+            padding-right: 40px;
+            text-align: right;
+        }
+        .timeline-item:nth-child(even) {
+            margin-left: 50%;
+            padding-left: 40px;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: var(--timeline-dot);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 2px solid var(--bg-color);
+            box-shadow: 0 0 0 2px var(--timeline-dot);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -7px;
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -7px;
+        }
+
+        .timeline-content {
+            background: var(--timeline-card);
+            padding: 16px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 1px 6px var(--shadow);
+            transition: all 0.3s ease;
+            max-width: 400px;
+        }
+        .timeline-content:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px var(--shadow-hover);
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.8rem;
+            letter-spacing: 0.3px;
+        }
+        .timeline-title {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+        .timeline-sub {
+            font-size: 0.82rem;
+            color: #888;
+        }
+
+        /* ============================================
+           ABOUT
+           ============================================ */
+        .about-content {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 2;
+        }
+        .about-text p {
+            margin-bottom: 16px;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            line-height: 1.7;
+        }
+
+        .expertise {
+            flex: 1;
+            background-color: var(--card-bg);
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 1px 4px var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .expertise h3 {
+            margin-bottom: 18px;
+            color: var(--text-color);
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: -0.2px;
+            transition: color 0.3s ease;
+        }
+
+        .skill-item {
+            margin-bottom: 14px;
+        }
+        .skill-item .skill-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--text-color);
+            margin-bottom: 4px;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 5px;
+            background: var(--progress-bg);
+            border-radius: 3px;
+            overflow: hidden;
+            transition: background 0.3s ease;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            background: var(--accent);
+            width: 0%;
+            transition: width 1.2s ease-out;
+        }
+
+        /* ============================================
+           ACHIEVEMENTS
+           ============================================ */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin-top: 14px;
+        }
+
+        .achievement-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            min-height: 100px;
+            cursor: default;
+        }
+        .achievement-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 16px var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .achievement-card p {
+            color: var(--text-color);
+            line-height: 1.5;
+            font-size: 0.92rem;
+            transition: color 0.3s ease;
+        }
+        .achievement-card strong {
+            color: var(--text-color);
+        }
+
+        .achievement-card.clickable {
+            cursor: pointer;
+        }
+        .achievement-card.clickable:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 16px var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .cert-click-hint {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 0.65rem;
+            color: var(--accent-light);
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .cert-icon {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--accent);
+            letter-spacing: -0.2px;
+        }
+
+        /* ============================================
+           REFERENCES
+           ============================================ */
+        .references-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .reference-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-height: 140px;
+        }
+        .reference-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px var(--shadow-hover);
+        }
+
+        .ref-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 2px;
+            transition: color 0.3s ease;
+        }
+        .ref-title {
+            color: var(--accent-light);
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .ref-org {
+            color: #888;
+            font-size: 0.82rem;
+            margin-bottom: 10px;
+        }
+        .ref-contact {
+            font-size: 0.82rem;
+            color: var(--text-color);
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+            word-break: break-all;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+        .ref-contact a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .ref-contact a:hover {
+            color: var(--accent);
+        }
+        .ref-type {
+            display: inline-block;
+            background-color: var(--bg-color);
+            font-size: 0.65rem;
+            padding: 3px 12px;
+            border-radius: 20px;
+            margin-top: 10px;
+            color: var(--accent-light);
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* ============================================
+           LANGUAGES
+           ============================================ */
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 12px;
+        }
+
+        .language-card {
+            background-color: var(--card-bg);
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        .language-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 2px 10px var(--shadow-hover);
+        }
+        .language-name {
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 0.95rem;
+        }
+        .language-level {
+            color: var(--accent-light);
+            font-weight: 500;
+            font-size: 0.8rem;
+            background: var(--bg-color);
+            padding: 3px 12px;
+            border-radius: 20px;
+        }
+
+        /* ============================================
+           AVAILABILITY
+           ============================================ */
+        .availability-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .availability-item {
+            background-color: var(--card-bg);
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        .availability-item:hover {
+            border-color: var(--accent);
+        }
+        .availability-item strong {
+            color: var(--text-color);
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #888;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+        .availability-item span {
+            color: var(--text-color);
+            font-size: 0.92rem;
+        }
+
+        /* ============================================
+           CV
+           ============================================ */
+        .cv-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 30px;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .cv-container h3 {
+            color: var(--text-color);
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .cv-container .cv-summary {
+            background: var(--bg-color);
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 3px solid var(--accent);
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: var(--text-color);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .cv-container .cv-section-title {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+        }
+
+        .cv-container .cv-entry {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            padding: 6px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cv-container .cv-entry:last-child {
+            border-bottom: none;
+        }
+
+        .cv-container .cv-entry .cv-role {
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 0.92rem;
+        }
+
+        .cv-container .cv-entry .cv-date {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .cv-container .cv-entry .cv-org {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .cv-container .cv-desc {
+            font-size: 0.88rem;
+            color: var(--text-color);
+            padding-left: 12px;
+            margin: 4px 0 8px 0;
+            border-left: 2px solid var(--accent-light);
+            padding-left: 14px;
+            line-height: 1.6;
+        }
+
+        .cv-container .cv-desc li {
+            list-style: none;
+            padding: 2px 0;
+        }
+
+        .cv-container .cv-desc li::before {
+            content: "• ";
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .cv-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .cv-buttons .cv-download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background-color: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cv-buttons .cv-download-btn:hover {
+            background-color: #444;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .cv-buttons .cv-print-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background-color: var(--border-color);
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cv-buttons .cv-print-btn:hover {
+            background-color: var(--accent-light);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .cv-skill-tag {
+            background: var(--bg-color);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-color);
+            transition: background 0.3s ease, color 0.3s ease;
+            display: inline-block;
+            margin: 0 4px 6px 0;
+        }
+
+        /* ============================================
+           FADE IN
+           ============================================ */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .fade-in:nth-child(2) {
+            transition-delay: 0.08s;
+        }
+        .fade-in:nth-child(3) {
+            transition-delay: 0.16s;
+        }
+        .fade-in:nth-child(4) {
+            transition-delay: 0.24s;
+        }
+        .fade-in:nth-child(5) {
+            transition-delay: 0.32s;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        footer {
+            background-color: var(--header-bg);
+            color: #888;
+            text-align: center;
+            padding: 28px 0;
+            font-size: 0.82rem;
+            transition: background-color 0.3s ease;
+        }
+        footer p {
+            margin-top: 4px;
+            color: #888;
+        }
+        footer p:first-child {
+            margin-top: 0;
+        }
+
+        .social-links {
+            margin-top: 12px;
+        }
+        .social-links a {
+            color: var(--accent-light);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+            display: inline-block;
+            padding: 6px 0;
+            font-weight: 500;
+        }
+        .social-links a:hover {
+            color: #fff;
+        }
+
+        /* ============================================
+           MODAL
+           ============================================ */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.55);
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 0 auto;
+            padding: 0;
+            width: 100%;
+            max-width: 700px;
+            border-radius: 14px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            animation: modalFadeIn 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+            transition: background-color 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            background-color: var(--header-bg);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 14px 14px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            transition: background-color 0.3s ease;
+        }
+        .modal-header h3 {
+            margin: 0;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: white;
+            letter-spacing: -0.2px;
+        }
+        .close-modal {
+            font-size: 26px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 4px 8px;
+            line-height: 1;
+            color: white;
+        }
+        .close-modal:hover {
+            color: var(--accent-gold);
+        }
+
+        .modal-body {
+            padding: 24px;
+            line-height: 1.6;
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+        .modal-body .signature {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            font-style: italic;
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           CERTIFICATE MODAL
+           ============================================ */
+        .certificate-display {
+            text-align: center;
+            padding: 20px 10px;
+        }
+        .certificate-display .cert-border {
+            border: 2px solid var(--accent);
+            padding: 30px 20px;
+            border-radius: 10px;
+            background: var(--card-bg);
+            box-shadow: 0 2px 12px var(--shadow);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        .certificate-display .cert-title {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.8rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .certificate-display .cert-sub {
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .certificate-display .cert-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin: 10px 0;
+        }
+        .certificate-display .cert-desc {
+            font-size: 0.95rem;
+            color: var(--text-color);
+        }
+        .certificate-display .cert-course {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 6px 0;
+        }
+        .certificate-display .cert-date {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-color);
+            margin-top: 4px;
+        }
+        .certificate-display .cert-footer {
+            margin-top: 24px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+        .certificate-display .cert-extras {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+            color: var(--text-color);
+        }
+
+        /* ============================================
+           BACK TO TOP
+           ============================================ */
+        #backToTop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--header-bg);
+            color: white;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 300;
+            transition: all 0.3s ease;
+            z-index: 99;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            touch-action: manipulation;
+            border: none;
+            cursor: pointer;
+        }
+        #backToTop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        #backToTop:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 768px) {
+            .header-flex {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+                text-align: center;
+            }
+            .logo {
+                font-size: 1.15rem;
+                text-align: center;
+            }
+            nav {
+                justify-content: center;
+                gap: 4px 12px;
+            }
+            nav a {
+                font-size: 0.8rem;
+                padding: 8px 4px;
+                min-height: 40px;
+                display: inline-flex;
+                align-items: center;
+            }
+            .hero {
+                padding: 36px 0 44px;
+            }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .hero-tagline {
+                font-size: 0.92rem;
+                padding: 0 5px;
+            }
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            .linkedin-button {
+                padding: 12px 24px;
+                font-size: 0.85rem;
+                min-height: 44px;
+                width: 100%;
+                max-width: 260px;
+            }
+            .stats-section {
+                gap: 24px;
+                padding: 20px 16px;
+            }
+            .stat-number {
+                font-size: 1.4rem;
+            }
+            .carousel-slide {
+                padding: 28px 22px;
+            }
+            .carousel-slide blockquote {
+                font-size: 0.92rem;
+            }
+            .carousel-btn {
+                width: 34px;
+                height: 34px;
+                font-size: 0.9rem;
+            }
+            .carousel-btn.prev {
+                left: 4px;
+            }
+            .carousel-btn.next {
+                right: 4px;
+            }
+            .timeline::before {
+                left: 20px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px !important;
+                padding-right: 0 !important;
+                text-align: left !important;
+                margin-left: 0 !important;
+            }
+            .timeline-item:nth-child(odd) .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: 12px;
+                right: auto;
+            }
+            .timeline-content {
+                max-width: 100%;
+            }
+            .section-header .section-title {
+                font-size: 1.2rem;
+            }
+            .about-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .about-text p {
+                font-size: 0.9rem;
+            }
+            .expertise {
+                order: -1;
+                padding: 16px;
+            }
+            .achievements-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .achievement-card {
+                padding: 16px;
+                min-height: 80px;
+            }
+            .achievement-card p {
+                font-size: 0.88rem;
+            }
+            .references-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+            .reference-card {
+                padding: 16px;
+                min-height: 120px;
+            }
+            .ref-name {
+                font-size: 0.95rem;
+            }
+            .ref-org {
+                font-size: 0.78rem;
+            }
+            .ref-contact {
+                font-size: 0.78rem;
+                word-break: break-word;
+            }
+            .ref-type {
+                font-size: 0.6rem;
+                padding: 2px 10px;
+            }
+            .modal-content {
+                max-height: 95vh;
+                margin: 0;
+                border-radius: 12px;
+            }
+            .modal-header {
+                padding: 14px 16px;
+            }
+            .modal-header h3 {
+                font-size: 0.95rem;
+            }
+            .close-modal {
+                font-size: 22px;
+                padding: 4px 6px;
+            }
+            .modal-body {
+                padding: 16px;
+                font-size: 0.88rem;
+            }
+            .certificate-display .cert-border {
+                padding: 18px 12px;
+            }
+            .certificate-display .cert-title {
+                font-size: 1.4rem;
+            }
+            .certificate-display .cert-name {
+                font-size: 1.3rem;
+            }
+            .certificate-display .cert-course {
+                font-size: 1rem;
+            }
+            footer {
+                padding: 20px 0;
+                font-size: 0.78rem;
+            }
+            footer p {
+                padding: 0 10px;
+            }
+            #backToTop {
+                width: 48px;
+                height: 48px;
+                font-size: 1.3rem;
+                bottom: 16px;
+                right: 16px;
+            }
+            .profile-pic {
+                width: 100px;
+                height: 100px;
+            }
+            .cv-container {
+                padding: 18px;
+            }
+            .cv-container .cv-summary {
+                font-size: 0.85rem;
+                padding: 14px 16px;
+            }
+            .cv-container .cv-entry .cv-role {
+                font-size: 0.85rem;
+            }
+            .cv-container .cv-desc {
+                font-size: 0.82rem;
+            }
+            .cv-buttons .cv-download-btn,
+            .cv-buttons .cv-print-btn {
+                padding: 10px 20px;
+                font-size: 0.82rem;
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+            .hero-tagline {
+                font-size: 0.85rem;
+            }
+            .carousel-slide {
+                padding: 20px 16px;
+            }
+            .carousel-slide blockquote {
+                font-size: 0.82rem;
+            }
+            .carousel-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 0.75rem;
+            }
+            .section-header .section-title {
+                font-size: 1.05rem;
+            }
+            .profile-pic {
+                width: 80px;
+                height: 80px;
+            }
+            .container {
+                padding: 0 14px;
+            }
+            .linkedin-button {
+                max-width: 100%;
+                padding: 10px 18px;
+                font-size: 0.8rem;
+            }
+            .cv-container {
+                padding: 14px;
+            }
+            .cv-container .cv-summary {
+                font-size: 0.82rem;
+                padding: 12px 14px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.2rem;
+            }
+            nav a {
+                font-size: 0.7rem;
+                gap: 2px 8px;
+            }
+            .profile-pic {
+                width: 70px;
+                height: 70px;
+            }
+            .stat-number {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-flex">
+            <div class="logo">Dominic<span> Portfolio</span></div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#timeline">Timeline</a>
+                <a href="#achievements">Achievements</a>
+                <a href="#certifications">Certifications</a>
+                <a href="#availability">Availability</a>
+                <a href="#cv">CV</a>
+                <a href="#references">References</a>
+                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">Theme</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================
+    HERO
+    ============================================ -->
+    <section class="hero">
+        <div class="container">
+            <img src="pfp.jpeg" alt="Dominic Ng" class="profile-pic" />
+            <div class="target-job">APPLYING FOR: EVERLOUGH HOLDING INTERN — OFFICE OF THE CHAIRMAN &amp; FINANCE</div>
+            <h1 id="typing-heading">
+                <span id="typing-text"></span>
+            </h1>
+            <p class="graduation-year">BSc Management &amp; IT (Industry) • Lancaster University • Predicted 2:1</p>
+            <div class="open-to-work-badge">Available for 12‑Month Internship • Immediate Start</div>
+            <div class="hero-tagline" style="margin-top:16px;">
+                Analytical and driven business &amp; technology student with proven experience in executive support,
+                financial data analysis, and cross‑functional project coordination.
+                <br /><strong>Passionate about contributing to the Group's charitable initiatives through The Eddie Jordan Foundation.</strong>
+            </div>
+            <div class="button-group">
+                <a href="https://www.linkedin.com/in/dominic-ng-467317301" target="_blank" class="linkedin-button">
+                    Connect on LinkedIn
+                </a>
+                <a href="mailto:dominicng2006@gmail.com" class="linkedin-button hire-button">
+                    Get in Touch
+                </a>
+                <a href="Dominic_Ng_AndrasHotels_CV.pdf" download class="linkedin-button cv-button">
+                    Download CV
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    STATS
+    ============================================ -->
+    <div class="stats-section" id="statsSection">
+        <div class="stat-item fade-in">
+            <div class="stat-number" data-target="3">0</div>
+            <div class="stat-label">Financial Data Projects</div>
+        </div>
+        <div class="stat-item fade-in">
+            <div class="stat-number" data-target="4">0</div>
+            <div class="stat-label">Cross‑Functional Teams Led</div>
+        </div>
+        <div class="stat-item fade-in">
+            <div class="stat-number" data-target="5">0</div>
+            <div class="stat-label">Professional References</div>
+        </div>
+    </div>
+
+    <!-- ============================================
+    TESTIMONIAL CAROUSEL
+    ============================================ -->
+    <div class="carousel-section" id="testimonials">
+        <div class="container">
+            <h2 class="section-title fade-in">What People Say</h2>
+            <div class="carousel-container fade-in">
+                <button class="carousel-btn prev" id="carouselPrev" aria-label="Previous testimonial">‹</button>
+                <button class="carousel-btn next" id="carouselNext" aria-label="Next testimonial">›</button>
+
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide">
+                        <div class="quote-icon">"</div>
+                        <blockquote>"Dominic's commitment to the team was absolute. He was always the first to raise his hand, showing zero hesitation even when it required extra effort. His level of dependability and willingness to go the extra mile is rare and speaks volumes about his work ethic — exactly the kind of dedication required in a high‑stakes executive support role."</blockquote>
+                        <div class="quote-author">Marcos Lucio</div>
+                        <div class="quote-role">Former Table Tennis A Team Captain, Lancaster University</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="quote-icon">"</div>
+                        <blockquote>"Dominic stood out as a quick‑learner, diligent, adaptable, and dependable team member. He has shown consistency of work quality, been attentive and proactive with on‑shift tasks, and provided high‑quality service. He displays a positive attitude, great teamwork, and communication with coworkers during busy periods, helping ensure smooth workflow."</blockquote>
+                        <div class="quote-author">Gabriele Lizunaite</div>
+                        <div class="quote-role">Acting Supervisor, Marketplace • Lancaster University</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="quote-icon">"</div>
+                        <blockquote>"Dominic adapted seamlessly to a new environment and team. He is someone who fits in well with others and knows how to become a part of something quickly. His cooperative and approachable nature makes him a great team player — essential for coordinating across multiple entities."</blockquote>
+                        <div class="quote-author">Marcos Lucio</div>
+                        <div class="quote-role">Former Table Tennis A Team Captain, Lancaster University</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="quote-icon">"</div>
+                        <blockquote>"Dominic has high emotional intelligence — he knew his role and could tell when to lead and when to work alongside the team. He thinks critically under pressure, exactly what you need in fast‑paced business environments where sound judgment is paramount."</blockquote>
+                        <div class="quote-author">Marcos Lucio</div>
+                        <div class="quote-role">Former Table Tennis A Team Captain, Lancaster University</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="quote-icon">"</div>
+                        <blockquote>"Dominic possesses a rare combination of elite discipline, genuine humility, and a collaborative mindset. He doesn't seek the spotlight, but works tirelessly to ensure the team succeeds — a truly invaluable team member for any organisation."</blockquote>
+                        <div class="quote-author">Marcos Lucio</div>
+                        <div class="quote-role">Former Table Tennis A Team Captain, Lancaster University</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="quote-icon">"</div>
+                        <blockquote>"Dominic is personable, motivated, and thoughtful in the way he approaches both people and problems. He shows genuine interest in learning, takes feedback well, and demonstrates the discipline and focus that will serve him well in analytical or technology‑focused roles."</blockquote>
+                        <div class="quote-author">Chris Brennan</div>
+                        <div class="quote-role">Coach, Ards Table Tennis Club</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="quote-icon">"</div>
+                        <blockquote>"Dominic handled cash and card transactions accurately, managed stock replenishment during busy shifts, and maintained a clean and organised workspace. He was able to multitask effectively under pressure, and I always knew I could count on him to get the job done right — the same reliability he would bring to any finance or operations role."</blockquote>
+                        <div class="quote-author">Benny Ng</div>
+                        <div class="quote-role">Former Manager, The Joyinn</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <div class="quote-icon">"</div>
+                        <blockquote>"I taught Dominic for A‑Level Digital Technology. He is bright, diligent and mannerly. I found him logical but not rigid in his thinking, attentive to feedback and disciplined with deadlines. He has the agency to push himself and face challenges head on — any future employer will find him both personable and capable."</blockquote>
+                        <div class="quote-author">Daniel McShane</div>
+                        <div class="quote-role">A‑Level Teacher, Campbell College Belfast</div>
+                    </div>
+                </div>
+
+                <div class="carousel-dots" id="carouselDots">
+                    <button class="carousel-dot active" data-index="0" aria-label="Go to slide 1"></button>
+                    <button class="carousel-dot" data-index="1" aria-label="Go to slide 2"></button>
+                    <button class="carousel-dot" data-index="2" aria-label="Go to slide 3"></button>
+                    <button class="carousel-dot" data-index="3" aria-label="Go to slide 4"></button>
+                    <button class="carousel-dot" data-index="4" aria-label="Go to slide 5"></button>
+                    <button class="carousel-dot" data-index="5" aria-label="Go to slide 6"></button>
+                    <button class="carousel-dot" data-index="6" aria-label="Go to slide 7"></button>
+                    <button class="carousel-dot" data-index="7" aria-label="Go to slide 8"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+    COLLAPSIBLE SECTIONS
+    ============================================ -->
+    <div class="container">
+
+        <!-- TIMELINE -->
+        <div class="section-wrapper" id="timeline">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2 class="section-title">Professional Journey</h2>
+                <span class="section-toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="timeline">
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2022 – 2024</div>
+                            <div class="timeline-title">Campbell College Belfast</div>
+                            <div class="timeline-sub">A‑Levels: BBC • Student Prefect &amp; Head Ambassador — leadership, stakeholder communication, event coordination</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2023</div>
+                            <div class="timeline-title">Kainos Insight Programme</div>
+                            <div class="timeline-sub">Cross‑functional team project management • Built a functional website with 4‑person team • Presented to Kainos professionals</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2024 – Present</div>
+                            <div class="timeline-title">Lancaster University</div>
+                            <div class="timeline-sub">BSc Management &amp; IT (Industry) • Predicted 2:1 • Modules: Project Management, Business Analytics, Principles of Finance</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2025</div>
+                            <div class="timeline-title">Ulster Table Tennis Champion</div>
+                            <div class="timeline-sub">U21A Interprovincial Championship‑winning Ulster Team — discipline, focus, high‑performance teamwork</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">Oct 2025 – Dec 2025</div>
+                            <div class="timeline-title">AI‑Enabled Digital Transformation Strategy</div>
+                            <div class="timeline-sub">Consulting project: 4‑person team • Market research, user personas, prototype • Full strategic recommendation</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">Feb 2026</div>
+                            <div class="timeline-title">Goldman Sachs &amp; Lloyds Virtual Experience</div>
+                            <div class="timeline-sub">Controllers Job Simulation &amp; Commercial Banking Advanced Simulation — risk assessment, operational strategy</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">May 2026 – Present</div>
+                            <div class="timeline-title">Qabas Consulting &amp; Training</div>
+                            <div class="timeline-sub">Audit &amp; Tax Internship • 12‑month P&amp;L from trial balance using Excel SUMIFS • Financial analysis across multiple industries</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">May 2026</div>
+                            <div class="timeline-title">Bank Reconciliation Dashboard</div>
+                            <div class="timeline-sub">Excel project: SUMIFS, VLOOKUP, conditional formatting • Detected variances • Quality‑assurance mindset</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2026</div>
+                            <div class="timeline-title">Workforce Concentration Dashboard</div>
+                            <div class="timeline-sub">1,000+ employee records • 52% concentration risk, 29% inactive • Proactive risk analysis</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item fade-in">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-year">2026</div>
+                            <div class="timeline-title">Goal: Everlough Holding Intern</div>
+                            <div class="timeline-sub">Office of the Chairman &amp; Finance — 12‑month internship • Executive support, financial administration, cross‑entity coordination</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT -->
+        <div class="section-wrapper" id="about">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2 class="section-title">Professional Bio</h2>
+                <span class="section-toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="about-content">
+                    <div class="about-text fade-in">
+                        <p><strong>Dominic Ng</strong> is a motivated BSc Management and Information Technology (Industry) student at Lancaster University, predicted a 2:1, with a strong interest in executive support, financial administration, and cross‑functional project coordination. He combines proven experience in providing administrative and organisational support to senior leadership with advanced financial data analysis skills developed through internships and academic projects.</p>
+                        <p>Dominic has built a 12‑month Profit &amp; Loss statement from raw trial balance data using Excel SUMIFS — demonstrating strong financial administration and data entry capabilities essential for supporting a CFO. He has conducted commercial research and financial analysis across multiple industries, preparing insight‑driven reports and briefing materials to support strategic decision‑making.</p>
+                        <p>His leadership experience includes serving as <strong>Head Ambassador and Student Prefect</strong> at Campbell College, where he managed schedules, coordinated meetings for the student leadership team, and represented the school at events — developing the stakeholder communication and presentation skills critical for supporting a Chairman's office.</p>
+                        <p>Dominic also led a cross‑functional team of 4 at the <strong>Kainos Insight Programme</strong>, delivering a complex project against a strict one‑week deadline. He assumed full accountability for team coordination, task delegation, and progress tracking — mirroring the coordination of Group‑wide projects and initiatives across a multi‑entity organisation.</p>
+                        <p><strong>Why the Office of the Chairman &amp; Finance?</strong> I am drawn to roles that combine strategic oversight with operational detail. The opportunity to support executive leadership while gaining exposure to financial decision‑making across a multi‑entity group is exactly the kind of challenge I thrive on. I am particularly excited about contributing to the Group's charitable initiatives through The Eddie Jordan Foundation — I believe business has a responsibility to create positive social impact.</p>
+
+                        <div style="margin-top: 24px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 20px;">
+                            <h3 style="color: var(--text-color); font-size: 1rem; margin-bottom: 12px; font-weight: 700;">Languages</h3>
+                            <div class="languages-grid">
+                                <div class="language-card">
+                                    <span class="language-name">🇬🇧 English</span>
+                                    <span class="language-level">Fluent (Native)</span>
+                                </div>
+                                <div class="language-card">
+                                    <span class="language-name">🇭🇰 Cantonese</span>
+                                    <span class="language-level">Native</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="expertise fade-in">
+                        <h3>Core Competencies</h3>
+                        <div class="skill-item">
+                            <div class="skill-label"><span>Executive &amp; Administrative Support</span><span>90%</span></div>
+                            <div class="progress-bar"><div class="progress-fill" data-width="90" style="width:0%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label"><span>Financial Data Analysis &amp; Reporting</span><span>85%</span></div>
+                            <div class="progress-bar"><div class="progress-fill" data-width="85" style="width:0%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label"><span>Advanced Excel (SUMIFS, VLOOKUP, PivotTables)</span><span>88%</span></div>
+                            <div class="progress-bar"><div class="progress-fill" data-width="88" style="width:0%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label"><span>Project Coordination &amp; Stakeholder Communication</span><span>85%</span></div>
+                            <div class="progress-bar"><div class="progress-fill" data-width="85" style="width:0%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label"><span>Data Visualization &amp; Business Intelligence</span><span>80%</span></div>
+                            <div class="progress-bar"><div class="progress-fill" data-width="80" style="width:0%;"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label"><span>Confidentiality &amp; Professionalism</span><span>95%</span></div>
+                            <div class="progress-bar"><div class="progress-fill" data-width="95" style="width:0%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACHIEVEMENTS -->
+        <div class="section-wrapper" id="achievements">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2 class="section-title">Key Achievements</h2>
+                <span class="section-toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="achievements-grid">
+                    <div class="achievement-card fade-in"><p><strong>12‑Month P&amp;L Statement</strong><br />Built from raw trial balance data using Excel SUMIFS at Qabas Consulting — demonstrating financial administration and data entry capabilities essential for supporting a CFO.</p></div>
+                    <div class="achievement-card fade-in"><p><strong>Bank Reconciliation Dashboard</strong><br />Excel project comparing cashbook and bank statement transactions to identify mismatches — applying SUMIFS, VLOOKUP, and conditional formatting to detect variances.</p></div>
+                    <div class="achievement-card fade-in"><p><strong>Workforce Concentration Dashboard</strong><br />Analysed 1,000+ employee records to assess distribution and retention risk — identified 52% concentration risk and 29% inactive, flagging critical operational risks.</p></div>
+                    <div class="achievement-card fade-in"><p><strong>AI‑Enabled Digital Transformation Strategy</strong><br />4‑person consulting team • Designed AI‑integration strategy for multinational organisation • User personas, prototype solution, full strategic recommendation.</p></div>
+                    <div class="achievement-card fade-in"><p><strong>Goldman Sachs &amp; Lloyds Virtual Experience</strong><br />Controllers Job Simulation &amp; Commercial Banking Advanced Simulation — risk assessment, operational strategy, and stakeholder communication.</p></div>
+                    <div class="achievement-card fade-in"><p><strong>Ulster Table Tennis Champion</strong><br />Member of the 2025 U21A Interprovincial Championship‑winning Ulster Team — discipline, focus, and high‑performance teamwork.</p></div>
+                    <div class="achievement-card fade-in"><p><strong>Student Prefect &amp; Head Ambassador</strong><br />Campbell College (2022–2024) — managed schedules, coordinated meetings, represented the school, and developed strong stakeholder communication skills.</p></div>
+                    <div class="achievement-card fade-in"><p><strong>Kainos Cross‑Functional Project</strong><br />Led a 4‑person team to deliver a complex project against a strict one‑week deadline — task delegation, progress tracking, and seamless delivery.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CERTIFICATIONS -->
+        <div class="section-wrapper" id="certifications">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2 class="section-title">Licenses &amp; Certifications</h2>
+                <span class="section-toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="achievements-grid">
+                    <div class="achievement-card clickable fade-in" onclick="openCertModal('goldman')">
+                        <div class="cert-icon">Goldman Sachs</div>
+                        <p><strong>Controllers Job Simulation</strong><br />Forage • Issued: February 18th, 2026</p>
+                        <span class="cert-click-hint">Click to view certificate →</span>
+                    </div>
+
+                    <div class="achievement-card clickable fade-in" onclick="openCertModal('lloyd')">
+                        <div class="cert-icon">Lloyd Bank</div>
+                        <p><strong>Business &amp; Commercial Banking Advanced Job Simulation</strong><br />Forage • Issued: February 18th, 2026</p>
+                        <span class="cert-click-hint">Click to view certificate →</span>
+                    </div>
+
+                    <div class="achievement-card clickable fade-in" onclick="openCertModal('allergy')">
+                        <div class="cert-icon">Allergy Aware</div>
+                        <p><strong>Food Allergy and Intolerance Training</strong><br />Passed: 18 September 2025</p>
+                        <span class="cert-click-hint">Click to view certificate →</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AVAILABILITY -->
+        <div class="section-wrapper" id="availability">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2 class="section-title">Availability</h2>
+                <span class="section-toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 24px;">
+                    <div class="availability-grid">
+                        <div class="availability-item">
+                            <strong>Location</strong>
+                            <span>Belfast, United Kingdom</span>
+                        </div>
+                        <div class="availability-item">
+                            <strong>Available From</strong>
+                            <span>Immediate start — 12‑month internship</span>
+                        </div>
+                        <div class="availability-item">
+                            <strong>Hours</strong>
+                            <span>Full‑time, flexible</span>
+                        </div>
+                        <div class="availability-item">
+                            <strong>Driving Licence</strong>
+                            <span>Full UK manual driving licence</span>
+                        </div>
+                        <div class="availability-item" style="grid-column: span 2;">
+                            <strong>Preference</strong>
+                            <span>Executive support, financial administration, multi‑entity coordination, charitable initiatives</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CV — FULLY POPULATED, VISIBLE BY DEFAULT -->
+        <div class="section-wrapper" id="cv">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2 class="section-title">My CV</h2>
+                <span class="section-toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="cv-container fade-in">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+                        <h3 style="color: var(--text-color); font-size: 1.3rem; font-weight: 700; margin: 0; letter-spacing: -0.3px;">Dominic Ng</h3>
+                        <span style="color: #888; font-size: 0.85rem;">BSc Management &amp; IT (Industry) • Lancaster University</span>
+                    </div>
+
+                    <!-- Summary -->
+                    <div class="cv-summary">
+                        <strong>Summary</strong><br />
+                        Motivated and analytical BSc Management and Information Technology student (predicted 2:1) with proven experience in providing administrative and organisational support to senior leadership, managing financial data, and coordinating cross‑functional projects. Combines strong diary management and meeting preparation experience with advanced financial administration skills, including data entry, reconciliations, and report preparation. Possesses a proactive, can‑do attitude and a strong commitment to confidentiality and professionalism when handling sensitive information. Eager to apply this broad foundation in corporate operations and executive support within a fast‑moving multi‑entity organisation. Available for a 12‑month internship commencing immediately, with a strong interest in contributing to the Group's charitable initiatives through The Eddie Jordan Foundation.
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="cv-section-title">Experience</div>
+
+                    <div class="cv-entry">
+                        <span class="cv-role">Audit and Tax Intern</span>
+                        <span class="cv-date">May 2026 – Present</span>
+                    </div>
+                    <div class="cv-entry" style="border-bottom: none; padding-top: 0;">
+                        <span class="cv-org">Qabas Consulting &amp; Training (Remote)</span>
+                    </div>
+                    <div class="cv-desc">
+                        <li>Built a 12‑month Profit &amp; Loss statement from raw trial balance data using Excel SUMIFS, demonstrating strong financial administration and data entry capabilities essential for supporting the CFO</li>
+                        <li>Conducted commercial research and financial analysis across multiple industries, preparing insight‑driven reports and briefing materials to support strategic decision‑making</li>
+                        <li>Developed proficiency in data reconciliation and stakeholder reporting within a remote professional environment, showcasing the ability to communicate complex financial information clearly and maintain confidentiality</li>
+                        <li>Managed and reconciled sensitive client financial data, consistently demonstrating a high level of discretion and professionalism</li>
+                    </div>
+
+                    <div class="cv-entry">
+                        <span class="cv-role">Head Ambassador &amp; Student Prefect</span>
+                        <span class="cv-date">Sep 2022 – Jun 2024</span>
+                    </div>
+                    <div class="cv-entry" style="border-bottom: none; padding-top: 0;">
+                        <span class="cv-org">Campbell College Belfast</span>
+                    </div>
+                    <div class="cv-desc">
+                        <li>Managed schedules and coordinated meetings for the student leadership team, ensuring efficient use of time and clear communication of objectives</li>
+                        <li>Drafted and managed correspondence between students, staff, and external visitors, maintaining professionalism and accuracy</li>
+                        <li>Organised and supported school events, managing multiple priorities and ensuring smooth execution for diverse stakeholder groups</li>
+                        <li>Represented the school at open days and external events, developing strong stakeholder communication and presentation skills</li>
+                    </div>
+
+                    <div class="cv-entry">
+                        <span class="cv-role">Micro Internship Programme</span>
+                        <span class="cv-date">Jun 2023</span>
+                    </div>
+                    <div class="cv-entry" style="border-bottom: none; padding-top: 0;">
+                        <span class="cv-org">Kainos</span>
+                    </div>
+                    <div class="cv-desc">
+                        <li>Led a cross‑functional team of 4 to deliver a complex project against a strict one‑week deadline, coordinating efforts across design, development, and quality assurance to ensure seamless delivery</li>
+                        <li>Assumed full accountability for team coordination, task delegation, and progress tracking, mirroring the coordination of Group‑wide projects and initiatives</li>
+                        <li>Gained early exposure to a fast‑moving professional environment, understanding how large‑scale operations are structured and delivered across a multi‑entity organisation</li>
+                    </div>
+
+                    <div class="cv-entry">
+                        <span class="cv-role">Virtual Experience Programmes</span>
+                        <span class="cv-date">Feb 2026</span>
+                    </div>
+                    <div class="cv-entry" style="border-bottom: none; padding-top: 0;">
+                        <span class="cv-org">Goldman Sachs &amp; Lloyds Banking Group</span>
+                    </div>
+                    <div class="cv-desc">
+                        <li>Completed commercial analysis exercises simulating real‑world corporate decision‑making, synthesising complex financial and operational data to formulate strategic recommendations</li>
+                        <li>Developed and delivered professional business reports and presentations to mock stakeholders, refining skills in structuring data‑driven narratives</li>
+                        <li>Gained practical exposure to risk assessment, operational strategy, and stakeholder communication, providing a solid commercial foundation for research and analysis tasks</li>
+                    </div>
+
+                    <!-- Projects -->
+                    <div class="cv-section-title">Projects</div>
+
+                    <div class="cv-entry">
+                        <span class="cv-role">Bank Reconciliation Dashboard &amp; Financial Reporting Project</span>
+                        <span class="cv-date">May 2026</span>
+                    </div>
+                    <div class="cv-entry" style="border-bottom: none; padding-top: 0;">
+                        <span class="cv-org">Lancaster University (Course Project) — Excel</span>
+                    </div>
+                    <div class="cv-desc">
+                        <li>Designed an Excel‑based reconciliation dashboard comparing cashbook and bank statement transactions to identify mismatches, demonstrating a meticulous, quality‑assurance mindset suited for financial reconciliations</li>
+                        <li>Applied advanced Excel formulas (SUMIFS, VLOOKUP, conditional formatting) and visualisation techniques to detect variances, showcasing the ability to analyse large datasets to identify trends, anomalies, and risks</li>
+                    </div>
+
+                    <div class="cv-entry">
+                        <span class="cv-role">Workforce Concentration &amp; Retention Risk Dashboard</span>
+                        <span class="cv-date">Apr 2026</span>
+                    </div>
+                    <div class="cv-entry" style="border-bottom: none; padding-top: 0;">
+                        <span class="cv-org">Independent Project — Excel</span>
+                    </div>
+                    <div class="cv-desc">
+                        <li>Built an interactive Excel dashboard analysing 1,000+ employee records to assess workforce distribution and retention risk — directly transferable to supporting Group‑wide projects and resource analysis</li>
+                        <li>Identified that 52% of employees are concentrated in one department and 29% are inactive, flagging critical operational risks and demonstrating proactive research and analysis thinking</li>
+                    </div>
+
+                    <div class="cv-entry">
+                        <span class="cv-role">AI‑Enabled Digital Transformation Strategy</span>
+                        <span class="cv-date">Oct 2025 – Dec 2025</span>
+                    </div>
+                    <div class="cv-entry" style="border-bottom: none; padding-top: 0;">
+                        <span class="cv-org">Lancaster University (Consulting Project)</span>
+                    </div>
+                    <div class="cv-desc">
+                        <li>Collaborated in a 4‑person consulting team to design an AI‑integration strategy for a multinational organisation, simulating a real‑world project delivery lifecycle</li>
+                        <li>Conducted research on market trends and internal workflows to identify opportunities, developing user personas and a prototype solution demonstrating strategic thinking and feasibility analysis</li>
+                        <li>Prepared and presented a full strategic recommendation to assessors, showcasing excellent presentation, persuasion, and stakeholder communication skills</li>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="cv-section-title">Education</div>
+
+                    <div class="cv-entry">
+                        <span class="cv-role">BSc Management and Information Technology (Industry)</span>
+                        <span class="cv-date">2024 – 2027</span>
+                    </div>
+                    <div class="cv-entry" style="border-bottom: none; padding-top: 0;">
+                        <span class="cv-org">Lancaster University • Predicted: 2:1</span>
+                    </div>
+                    <div style="font-size:0.82rem; color:#888; padding:4px 0 12px 0;">
+                        Relevant Modules: Project Management Tools and Techniques • Business Analytics • Principles of Finance • Marketing Fundamentals • Organisational Psychology
+                    </div>
+
+                    <div class="cv-entry">
+                        <span class="cv-role">A‑Levels</span>
+                        <span class="cv-date">2022 – 2024</span>
+                    </div>
+                    <div class="cv-entry" style="border-bottom: none; padding-top: 0;">
+                        <span class="cv-org">Campbell College Belfast • B, B, C</span>
+                    </div>
+
+                    <div class="cv-entry">
+                        <span class="cv-role">GCSEs</span>
+                        <span class="cv-date">2022</span>
+                    </div>
+                    <div class="cv-entry" style="border-bottom: none; padding-top: 0;">
+                        <span class="cv-org">Campbell College Belfast • Maths (B) • English (B)</span>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="cv-section-title">Skills</div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 4px 0;">
+                        <span class="cv-skill-tag">Executive &amp; Administrative Support</span>
+                        <span class="cv-skill-tag">Diary Management</span>
+                        <span class="cv-skill-tag">Meeting Preparation</span>
+                        <span class="cv-skill-tag">Correspondence</span>
+                        <span class="cv-skill-tag">Briefing Materials</span>
+                        <span class="cv-skill-tag">Confidentiality</span>
+                        <span class="cv-skill-tag">Financial Administration</span>
+                        <span class="cv-skill-tag">Data Entry</span>
+                        <span class="cv-skill-tag">Reconciliations</span>
+                        <span class="cv-skill-tag">Report Preparation</span>
+                        <span class="cv-skill-tag">Advanced Excel</span>
+                        <span class="cv-skill-tag">Power Query</span>
+                        <span class="cv-skill-tag">Dashboard Design</span>
+                        <span class="cv-skill-tag">Data Visualization</span>
+                        <span class="cv-skill-tag">Python</span>
+                        <span class="cv-skill-tag">SQL</span>
+                        <span class="cv-skill-tag">Stakeholder Communication</span>
+                        <span class="cv-skill-tag">Cross‑functional Collaboration</span>
+                        <span class="cv-skill-tag">Project Coordination</span>
+                        <span class="cv-skill-tag">Problem Solving</span>
+                        <span class="cv-skill-tag">Professionalism</span>
+                    </div>
+
+                    <!-- Leadership & Awards -->
+                    <div class="cv-section-title">Leadership &amp; Awards</div>
+                    <div style="padding: 4px 0;">
+                        <p style="color: var(--text-color); font-size: 0.9rem; padding: 4px 0;">• Member of the 2025 U21A Interprovincial Championship‑winning Ulster Table Tennis Team</p>
+                        <p style="color: var(--text-color); font-size: 0.9rem; padding: 4px 0;">• Student Prefect, Campbell College (2022–2024)</p>
+                        <p style="color: var(--text-color); font-size: 0.9rem; padding: 4px 0;">• Head Ambassador, Campbell College (2022–2024) — supporting student engagement and representing the school at events</p>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="cv-buttons">
+                        <a href="Dominic_Ng_AndrasHotels_CV.pdf" download class="cv-download-btn">
+                            Download CV (PDF)
+                        </a>
+                        <button onclick="window.print()" class="cv-print-btn">
+                            Print CV
+                        </button>
+                    </div>
+                    <p style="font-size: 0.75rem; color: #888; margin-top: 14px;">
+                        Last updated: July 2026
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- REFERENCES -->
+        <div class="section-wrapper" id="references">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h2 class="section-title">Professional References</h2>
+                <span class="section-toggle-icon">▼</span>
+            </div>
+            <div class="section-content">
+                <p style="margin-bottom:24px;color:#888;font-size:0.92rem;" class="fade-in">These individuals have kindly agreed to provide professional references. Click any card to view a reference letter template.</p>
+                <div class="references-grid">
+                    <div class="reference-card fade-in" onclick="openRefModal('Benny Ng')">
+                        <div class="ref-name">Benny Ng</div>
+                        <div class="ref-title">Manager</div>
+                        <div class="ref-org">The Joyinn, Belfast</div>
+                        <div class="ref-contact"><a href="mailto:bennyjoyinn@yahoo.com.hk">bennyjoyinn@yahoo.com.hk</a></div>
+                        <div class="ref-type">Professional Reference</div>
+                        <p style="margin-top:10px;font-size:0.82rem;color:#888;">Benny managed me at The Joyinn and can speak to my reliability, customer service, and ability to multitask effectively under pressure.</p>
+                    </div>
+
+                    <div class="reference-card fade-in" onclick="openRefModal('Daniel McShane')">
+                        <div class="ref-name">Daniel McShane</div>
+                        <div class="ref-title">A‑Level Teacher / Tutor</div>
+                        <div class="ref-org">Campbell College Belfast</div>
+                        <div class="ref-contact"><a href="mailto:dmcshane784@ccblearning.org.uk">dmcshane784@ccblearning.org.uk</a></div>
+                        <div class="ref-type">Academic Reference</div>
+                        <p style="margin-top:10px;font-size:0.82rem;color:#888;">Daniel taught me A‑Level Digital Technology and can speak to my academic abilities, logical thinking, and disciplined approach to deadlines.</p>
+                    </div>
+
+                    <div class="reference-card fade-in" onclick="openRefModal('Marcos Lucio')">
+                        <div class="ref-name">Marcos Lucio</div>
+                        <div class="ref-title">Former A Team Captain</div>
+                        <div class="ref-org">Lancaster University Table Tennis</div>
+                        <div class="ref-contact"><a href="mailto:lucioceby@gmail.com">lucioceby@gmail.com</a></div>
+                        <div class="ref-type">Leadership Reference</div>
+                        <p style="margin-top:10px;font-size:0.82rem;color:#888;">Marcos captained me at Lancaster University Table Tennis and can speak to my dedication, adaptability, emotional intelligence, and critical thinking under pressure.</p>
+                    </div>
+
+                    <div class="reference-card fade-in" onclick="openRefModal('Chris Brennan')">
+                        <div class="ref-name">Chris Brennan</div>
+                        <div class="ref-title">Coach</div>
+                        <div class="ref-org">Ards Table Tennis Club</div>
+                        <div class="ref-contact"><a href="mailto:Chris.Brennan02@libertymutual.com">Chris.Brennan02@libertymutual.com</a></div>
+                        <div class="ref-type">Coach Reference</div>
+                        <p style="margin-top:10px;font-size:0.82rem;color:#888;">Chris has known me personally and can speak to my motivation, discipline, and thoughtful approach to people and problems.</p>
+                    </div>
+
+                    <div class="reference-card fade-in" onclick="openRefModal('Gabriele Lizunaite')">
+                        <div class="ref-name">Gabriele Lizunaite</div>
+                        <div class="ref-title">Acting Supervisor</div>
+                        <div class="ref-org">Marketplace, Lancaster University</div>
+                        <div class="ref-contact"><a href="mailto:lizunaig@lancaster.ac.uk">lizunaig@lancaster.ac.uk</a></div>
+                        <div class="ref-type">Professional Reference</div>
+                        <p style="margin-top:10px;font-size:0.82rem;color:#888;">Gabriele is my Acting Supervisor at Marketplace and can speak to my consistent, high‑quality service delivery and effective teamwork.</p>
+                    </div>
+                </div>
+                <p style="margin-top:28px;font-size:0.82rem;color:#888;background:var(--testimonial-bg);padding:14px;border-radius:8px;transition:background 0.3s ease;" class="fade-in">
+                    <strong>Note to Employers:</strong> All references listed above have given prior consent. Please contact them during business hours. Reference letters are available upon request.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Dominic Ng — Executive &amp; Finance Portfolio | Applying for Everlough Holding Intern</p>
+            <p>Based in Belfast, UK | Available for 12‑month internship • Immediate start</p>
+            <div class="social-links"><a href="https://www.linkedin.com/in/dominic-ng-467317301" target="_blank">LinkedIn</a></div>
+        </div>
+    </footer>
+
+    <a href="#" id="backToTop" title="Back to Top">↑</a>
+
+    <!-- ============================================
+    REFERENCE MODAL
+    ============================================ -->
+    <div id="referenceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalRefName">Reference Letter</h3>
+                <span class="close-modal" onclick="closeRefModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ============================================
+    CERTIFICATE MODAL
+    ============================================ -->
+    <div id="certificateModal" class="modal" onclick="closeCertModal()">
+        <div class="modal-content" onclick="event.stopPropagation();" style="max-width: 650px;">
+            <div class="modal-header" style="background: #111111;">
+                <h3 id="certModalTitle" style="color: white;">Certificate of Achievement</h3>
+                <span class="close-modal" onclick="closeCertModal()" style="color:white;">&times;</span>
+            </div>
+            <div class="modal-body" id="certModalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // COLLAPSIBLE SECTIONS
+        // ============================================
+        function toggleSection(headerElement) {
+            var content = headerElement.nextElementSibling;
+            var icon = headerElement.querySelector('.section-toggle-icon');
+
+            if (content.classList.contains('collapsed')) {
+                content.classList.remove('collapsed');
+                icon.classList.remove('collapsed');
+                icon.textContent = '▼';
+            } else {
+                content.classList.add('collapsed');
+                icon.classList.add('collapsed');
+                icon.textContent = '▶';
+            }
+        }
+
+        // ============================================
+        // REFERENCE LETTERS DATA
+        // ============================================
+        var referenceLetters = {
+            'Benny Ng': {
+                title: 'Manager, The Joyinn',
+                letter: `To Whom It May Concern,
+
+        I am pleased to provide this reference for Dominic Ng. As his manager at The Joyinn in Belfast, I had the opportunity to observe his work ethic and dedication firsthand over the course of his employment with us.
+
+        Dominic was a reliable and hardworking member of our team, quickly adapting to the fast-paced bar environment. He demonstrated excellent customer service skills, consistently ensuring guests felt welcomed and attended to. He handled cash and card transactions accurately, managed stock replenishment during busy shifts, and maintained a clean and organised workspace.
+
+        What stood out most was Dominic's ability to multitask under pressure. During peak hours, he managed multiple orders efficiently without compromising on quality or service. He was also a great team player, always willing to help colleagues when needed.
+
+        I would not hesitate to recommend Dominic for any role requiring reliability, professionalism, and attention to detail. He is trustworthy, proactive, and has a genuine passion for delivering high-quality work.
+
+        Please do not hesitate to contact me if you require any further information.
+
+        Sincerely,
+
+        Benny Ng
+        Manager, The Joyinn`
+            },
+            'Daniel McShane': {
+                title: 'A‑Level Teacher / Tutor, Campbell College',
+                letter: `To Whom It May Concern,
+
+        I taught Dominic for A‑Level Digital Technology. He is bright, diligent and mannerly. The course required careful study of content that included technical language and mathematical concepts, and through a combination of focused work and his above-average intellect, he quickly assimilated the taught content.
+
+        There was a large database system development project within the course and he showed that he could follow the stages of software development, build the system and generate suitable technical and user documentation. Technical skills that he acquired included user requirement specification, algorithm writing, database normalisation, thoughtful user interface design, problem decomposition, the selection and application of suitable test strategies/data, and effective evaluation.
+
+        I found him logical but not rigid in his thinking, attentive to feedback and disciplined with deadlines. His other subjects complemented his studies as he knew what was required to develop mastery of new skills.
+
+        I think Dominic has the agency to push himself and face challenges head on, and any future employer will find him both personable and capable — particularly in roles requiring analytical thinking and attention to detail.
+
+        Please do not hesitate to contact me if you require any further information.
+
+        Sincerely,
+
+        Daniel McShane
+        Teacher of Computer Science & Digital Technology, Campbell College`
+            },
+            'Marcos Lucio': {
+                title: 'Former Table Tennis A Team Captain',
+                letter: `To Whom It May Concern,
+
+        I am delighted to write this reference for Dominic. I had the pleasure of captaining him during our time on the Lancaster University Table Tennis A Team. As the captain, part of my role was to observe how individuals managed pressure, worked within the team, and maintained discipline. Dominic excelled in every one of these areas.
+
+        Dominic's dedication to the sport is undeniable, having represented Northern Ireland. He brought an elite-level work ethic and standard to our university squad. During our competitive seasons, he demonstrated a specific set of core strengths that will make him a tremendous asset to any professional organisation:
+
+        Exceptional Dedication & Reliability: Dominic's commitment to the team was absolute. He was always the first to raise his hand to play, showing zero hesitation even for away fixtures that required traveling over three hours each way. He played the second-most matches for the entire team, only behind me, the captain. His level of dependability and willingness to go the extra mile is rare and speaks volumes about his work ethic.
+
+        Smooth Adaptability and Cooperation: Joining an established team while moving to university in a different county and being independent for the first time can be more than challenging, but Dominic adapted seamlessly. He is someone who fits in well with others and knows how to become a part of something quickly. He is cooperative and approachable, forming a core pillar of our team.
+
+        Emotional Intelligence and Understanding of His Role: Dominic has high emotional intelligence in that he is aware of himself. He knew his role on the team and could tell when he needed to lead and when to work alongside the rest of the team.
+
+        Critical Thinking in High-Pressured Conditions: High-level table tennis is very quick and mental as one needs the ability to analyse the tactics of the opponent and adapt their own tactics under pressure. Dominic had the ability to think critically in high-pressure situations, which is exactly what you need in business.
+
+        Beyond his individual performance, I want to highlight his contribution to the team's overall success. Dominic was not just a reliable player; he was someone who actively contributed to the team's morale and cohesion. He understood that individual success meant nothing without the team performing well together.
+
+        Dominic possesses a rare combination of elite discipline, genuine humility, and a collaborative mindset. He is not someone who seeks the spotlight, but someone who works tirelessly to ensure the team succeeds. The same dedication and adaptability he brought to Lancaster University Table Tennis will undoubtedly make him an invaluable, highly reliable asset to your team.
+
+        I give him my highest recommendation.
+
+        Sincerely,
+
+        Marcos Lucio
+        Former Table Tennis A Team Captain, Lancaster University`
+            },
+            'Chris Brennan': {
+                title: 'Coach, Ards Table Tennis Club',
+                letter: `To Whom It May Concern,
+
+        I have known Dominic personally for some time and, through my own academic background in computer science, have had the opportunity to discuss and advise him informally on aspects of his university computing projects.
+
+        Dominic is personable, motivated, and thoughtful in the way he approaches both people and problems. He shows genuine interest in learning, takes feedback well, and demonstrates the discipline and focus that will serve him well as he moves into the next stage of his career, particularly in analytical or technology-focused roles.
+
+        I am confident that Dominic would be a valuable asset to any team and I am happy to provide this reference.
+
+        Please do not hesitate to contact me if you require any further information.
+
+        Sincerely,
+
+        Chris Brennan
+        Coach, Ards Table Tennis Club`
+            },
+            'Gabriele Lizunaite': {
+                title: 'Acting Supervisor, Marketplace • Lancaster University',
+                letter: `To Whom It May Concern,
+
+        It is my pleasure to recommend Dominic Ka Yeung for any role requiring professionalism, diligence, and teamwork.
+
+        I am Gabriele Lizunaite, an Acting Supervisor at Marketplace in Lancaster University. I have been working for the University's Retail department for 2.5 years, during which I have worked with many ERS staff members, and Dominic Ka Yeung is one of the staff members that has really stood out to me.
+
+        I have been working with Dominic for half a year, and during this time he stood out as a quick-learner, and as a very diligent, adaptable, and dependable team member. Dominic has shown consistency of work quality through carrying out shift duties, being attentive and proactive with miscellaneous on-shift tasks, and providing high-quality customer service.
+
+        Additionally, Dominic has displayed a positive attitude, great teamwork, and communication with his coworkers during many busy working periods, helping ensure smooth workflow.
+
+        I am confident that Dominic would be a great fit for any role. Not only will Dominic bring the kind of skills and personal qualities that you are looking for in an applicant, but will quickly become an asset to the team.
+
+        If you require any more information or specific examples please do not hesitate to contact me at lizunaig@lancaster.ac.uk.
+
+        Sincerely,
+
+        Gabriele Lizunaite
+        Acting Supervisor, Marketplace
+        Lancaster University`
+            }
+        };
+
+        // ============================================
+        // REFERENCE MODAL
+        // ============================================
+        function openRefModal(name) {
+            var letterData = referenceLetters[name];
+            var modal = document.getElementById('referenceModal');
+            var modalRefName = document.getElementById('modalRefName');
+            var modalBody = document.getElementById('modalBody');
+            if (letterData && modal) {
+                modalRefName.textContent = 'Reference Letter: ' + name;
+                modalBody.innerHTML = '<h4>' + letterData.title + '</h4><p style="white-space:pre-line;">' + letterData
+                    .letter + '</p><div class="signature"><strong>Note to Employers:</strong> This is a genuine reference letter. Please contact the referee directly for verification.</div>';
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeRefModal() {
+            var modal = document.getElementById('referenceModal');
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        }
+
+        // ============================================
+        // CERTIFICATE MODAL
+        // ============================================
+        function openCertModal(type) {
+            var modal = document.getElementById('certificateModal');
+            var modalTitle = document.getElementById('certModalTitle');
+            var modalBody = document.getElementById('certModalBody');
+
+            var certData = {
+                allergy: {
+                    title: 'Certificate of Achievement',
+                    name: 'Ka Yeung Dominic Ng',
+                    course: 'Food Allergy and Intolerance Training',
+                    date: '18 September 2025',
+                    issuer: 'Food Allergy and Intolerance Training',
+                    desc: 'has successfully passed the online'
+                },
+                goldman: {
+                    title: 'Certificate of Completion',
+                    name: 'Ka Yeung Dominic Ng',
+                    course: 'Controllers Job Simulation',
+                    date: 'February 18th, 2026',
+                    issuer: 'Goldman Sachs',
+                    desc: 'has successfully completed the virtual'
+                },
+                lloyd: {
+                    title: 'Certificate of Completion',
+                    name: 'Ka Yeung Dominic Ng',
+                    course: 'Business & Commercial Banking Advanced Job Simulation',
+                    date: 'February 18th, 2026',
+                    issuer: 'Lloyd Bank',
+                    desc: 'has successfully completed the virtual',
+                    extras: 'Over the period of February 2026, completed practical tasks in: Client engagement and needs assessment, Product development and innovation, Risk management and compliance, Sustainability and digital transformation.'
+                }
+            };
+
+            var cert = certData[type];
+            if (!cert) return;
+
+            modalTitle.textContent = cert.title;
+
+            var html = `
+                <div class="certificate-display">
+                    <div class="cert-border">
+                        <div class="cert-title">${cert.title}</div>
+                        <div class="cert-sub">This certifies that</div>
+                        <div class="cert-name">${cert.name}</div>
+                        <div class="cert-desc">${cert.desc}</div>
+                        <div class="cert-course">${cert.course}</div>
+                        <div class="cert-desc">assessment on</div>
+                        <div class="cert-date">${cert.date}</div>
+                        ${cert.extras ? `<div class="cert-extras">${cert.extras}</div>` : ''}
+                        <div class="cert-footer">Issued by: ${cert.issuer}</div>
+                    </div>
+                </div>
+            `;
+
+            modalBody.innerHTML = html;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCertModal() {
+            var modal = document.getElementById('certificateModal');
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        }
+
+        // ============================================
+        // CAROUSEL
+        // ============================================
+        var currentSlide = 0;
+        var totalSlides = 8;
+        var track = document.getElementById('carouselTrack');
+        var dots = document.querySelectorAll('.carousel-dot');
+        var prevBtn = document.getElementById('carouselPrev');
+        var nextBtn = document.getElementById('carouselNext');
+
+        function goToSlide(index) {
+            if (index < 0) index = totalSlides - 1;
+            if (index >= totalSlides) index = 0;
+            currentSlide = index;
+            track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+            dots.forEach(function(dot, i) {
+                if (i === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function nextSlide() { goToSlide(currentSlide + 1); }
+
+        function prevSlide() { goToSlide(currentSlide - 1); }
+
+        if (dots.length > 0) {
+            dots.forEach(function(dot, index) {
+                dot.addEventListener('click', function() { goToSlide(index); });
+            });
+        }
+
+        if (prevBtn && nextBtn) {
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+        }
+
+        var autoRotate = setInterval(nextSlide, 5000);
+        var carouselContainer = document.querySelector('.carousel-container');
+        if (carouselContainer) {
+            carouselContainer.addEventListener('mouseenter', function() { clearInterval(autoRotate); });
+            carouselContainer.addEventListener('mouseleave', function() { autoRotate = setInterval(nextSlide, 5000); });
+        }
+
+        // ============================================
+        // DOM READY
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // Typing
+            var text = "Executive Support & Finance Professional";
+            var typingText = document.getElementById('typing-text');
+            var charIndex = 0;
+
+            function typeEffect() {
+                if (!typingText) return;
+                if (charIndex < text.length) {
+                    typingText.textContent = text.substring(0, charIndex + 1);
+                    charIndex++;
+                    setTimeout(typeEffect, 70);
+                }
+            }
+            typeEffect();
+
+            // Fade-in
+            var fadeElements = document.querySelectorAll('.fade-in');
+            var fadeObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+            fadeElements.forEach(function(el) { fadeObserver.observe(el); });
+
+            // Stats
+            var statsSection = document.getElementById('statsSection');
+            var statNumbers = document.querySelectorAll('.stat-number');
+            var statsAnimated = false;
+
+            function animateStats() {
+                if (statsAnimated) return;
+                statsAnimated = true;
+                statNumbers.forEach(function(stat) {
+                    var target = parseInt(stat.getAttribute('data-target'));
+                    var duration = 1500;
+                    var startTime = performance.now();
+
+                    function updateCounter(currentTime) {
+                        var elapsed = currentTime - startTime;
+                        var progress = Math.min(elapsed / duration, 1);
+                        var easedProgress = 1 - Math.pow(1 - progress, 3);
+                        var currentValue = Math.round(easedProgress * target);
+                        stat.textContent = currentValue;
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            stat.textContent = target;
+                        }
+                    }
+                    requestAnimationFrame(updateCounter);
+                });
+            }
+
+            var statsObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        animateStats();
+                        statsObserver.disconnect();
+                    }
+                });
+            }, { threshold: 0.5 });
+            if (statsSection) statsObserver.observe(statsSection);
+
+            // Progress bars
+            var progressBars = document.querySelectorAll('.progress-fill');
+            var progressAnimated = false;
+
+            function animateProgressBars() {
+                if (progressAnimated) return;
+                progressAnimated = true;
+                progressBars.forEach(function(bar) {
+                    var width = bar.getAttribute('data-width');
+                    setTimeout(function() { bar.style.width = width + '%'; }, 200);
+                });
+            }
+
+            var progressObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        animateProgressBars();
+                        progressObserver.disconnect();
+                    }
+                });
+            }, { threshold: 0.3 });
+            var expertiseSection = document.querySelector('.expertise');
+            if (expertiseSection) progressObserver.observe(expertiseSection);
+
+            // Theme
+            window.toggleTheme = function() {
+                var currentTheme = document.documentElement.getAttribute('data-theme');
+                var newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+            };
+
+            var savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+
+            // Back to top
+            var backToTop = document.getElementById('backToTop');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTop.classList.add('show');
+                } else {
+                    backToTop.classList.remove('show');
+                }
+            });
+            backToTop.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Smooth nav
+            document.querySelectorAll('nav a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+
+        // ============================================
+        // CLOSE MODALS WITH ESCAPE
+        // ============================================
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeRefModal();
+                closeCertModal();
+            }
+        });
+
+        window.addEventListener('click', function(e) {
+            var refModal = document.getElementById('referenceModal');
+            var certModal = document.getElementById('certificateModal');
+            if (e.target === refModal) closeRefModal();
+            if (e.target === certModal) closeCertModal();
+        });
+    </script>
+
+</body>
+</html>
